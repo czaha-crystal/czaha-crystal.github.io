@@ -798,7 +798,7 @@
                 if (concertCard) concertCard.classList.add('is-ended');
                 if (endedBanner) endedBanner.style.display = 'block';
                 if (statusBadge) {
-                    statusBadge.innerHTML = '<i class="fas fa-check-circle"></i> 終了（2026年12月20日 16:00頃）';
+                    statusBadge.innerHTML = '<i class="fas fa-check-circle"></i> 終了';
                 }
                 if (eventCard) eventCard.classList.add('expired');
                 if (eventTitle) {
@@ -811,7 +811,7 @@
                 }
             } else if (now >= eventStartDate) {
                 if (statusBadge) {
-                    statusBadge.innerHTML = '<i class="fas fa-volume-up"></i> 公演中 / 16:00頃 終了予定';
+                    statusBadge.innerHTML = '<i class="fas fa-volume-up"></i> 公演中;
                 }
                 if (eventTitle) {
                     eventTitle.innerHTML = '<i class="fas fa-hourglass-end"></i> 終了予定まで';
