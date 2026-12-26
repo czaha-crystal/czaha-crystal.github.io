@@ -26,7 +26,7 @@
         }
 
         html {
-            overflow-x: hidden;
+            overflow-x: clip;
         }
 
         body {
@@ -37,7 +37,7 @@
             background: linear-gradient(135deg, #f0f2f5 0%, #e0e6ed 100%);
             display: block;
             min-height: 100vh;
-            overflow-x: hidden;
+            overflow-x: clip;
             scroll-behavior: smooth;
             -webkit-text-size-adjust: 100%;
         }
@@ -471,60 +471,74 @@
 
         #back-to-top.show { opacity: 1; visibility: visible; }
 
-        /* レスポンシブ対応 */
-        @media (max-width: 768px) {
-            header { padding: 3rem 1rem 5rem; }
-            header h1 { font-size: 1.6rem; }
-            .container { width: 94%; margin-top: -15px; padding-bottom: 5.5rem; }
-            .special-event-card { padding: 1.5rem; }
-            .event-layout { flex-direction: column; align-items: stretch; gap: 20px; }
-            .poster-wrapper { width: 100%; max-width: 300px; margin: 0 auto; }
-            .btn-vote { width: 100%; }
-            .countdown-card { flex-direction: column; align-items: flex-start; gap: 4px; }
-            #back-to-top { bottom: 18px; right: 18px; }
-        }
-
-        /* 横並び・縦崩れ防止 */
+        /* レスポンシブ対応（デスクトップ2カラム / モバイル縦積み） */
         html, body {
             display: block !important;
             width: 100% !important;
             max-width: 100% !important;
-            overflow-x: hidden !important;
+            overflow-x: clip !important;
         }
 
         nav.top-nav,
         header,
         .container,
         footer {
-            position: static !important;
             float: none !important;
             order: initial !important;
-            width: 100% !important;
-            max-width: 100% !important;
             box-sizing: border-box !important;
         }
 
-        .container {
-            max-width: 1000px !important;
-            margin: -30px auto 0 !important;
-            padding: 0 16px 5rem !important;
+        @media (min-width: 769px) {
+            .container {
+                width: 90% !important;
+                max-width: 1000px !important;
+                margin: -30px auto 0 !important;
+                padding: 0 0 3rem 0 !important;
+            }
+
+            .event-layout {
+                display: flex !important;
+                flex-direction: row !important;
+                align-items: flex-start !important;
+                gap: 35px !important;
+            }
+
+            .poster-wrapper {
+                width: 320px !important;
+                max-width: 320px !important;
+                flex-shrink: 0 !important;
+            }
+
+            .event-info {
+                flex: 1 1 auto !important;
+                min-width: 0 !important;
+            }
         }
 
-        header h1,
-        header p {
-            white-space: normal !important;
-            word-break: keep-all;
-        }
-
-        .event-layout {
-            flex-direction: column !important;
-            align-items: stretch !important;
-        }
-
-        .poster-wrapper,
-        .event-info {
-            width: 100% !important;
-            max-width: 100% !important;
+        @media (max-width: 768px) {
+            header { padding: 3rem 1rem 5rem; }
+            header h1 { font-size: 1.6rem; }
+            .container {
+                width: 94% !important;
+                max-width: 1000px !important;
+                margin: -15px auto 0 !important;
+                padding: 0 0 5.5rem 0 !important;
+            }
+            .special-event-card { padding: 1.5rem; }
+            .event-layout {
+                display: flex !important;
+                flex-direction: column !important;
+                align-items: stretch !important;
+                gap: 20px !important;
+            }
+            .poster-wrapper {
+                width: 100% !important;
+                max-width: 300px !important;
+                margin: 0 auto !important;
+            }
+            .btn-vote { width: 100%; }
+            .countdown-card { flex-direction: column; align-items: flex-start; gap: 4px; }
+            #back-to-top { bottom: 18px; right: 18px; }
         }
     </style>
 </head>
@@ -568,7 +582,7 @@
 
                 <div class="event-ended-banner" id="concert-ended-banner" style="display: none;">
                     <strong><i class="fas fa-check-circle"></i> 本公演は終了いたしました</strong><br>
-                    第18回定期演奏会は無事に終演いたしました。ご来場・ご応援ありがとうございました。
+                    2026年12月20日（日）16:00頃をもちまして、第18回定期演奏会は無事に終演いたしました。ご来場・ご応援ありがとうございました。
                 </div>
                 
                 <!-- カウントダウンタイマーセクション -->
@@ -791,7 +805,7 @@
                     eventTitle.innerHTML = '<i class="fas fa-flag-checkered"></i> 定期演奏会 ステータス';
                 }
                 if (eventTimer) {
-                    eventTimer.textContent = '終了しました';
+                    eventTimer.textContent = '終了しました（12月20日 16:00頃）';
                     eventTimer.classList.add('countdown-num');
                     eventTimer.style.fontSize = '0.95rem';
                 }
