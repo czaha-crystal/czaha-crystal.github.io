@@ -648,4 +648,177 @@
 
 <!-- フッター -->
 <footer>
-    <p class="sqe
+    <p class="sqex-copyright">
+        アカウントアイコン、ロードストーンツールチップ、ファンキット等の素材の著作権はスクウェア・エニックスに帰属します。<br>
+        &copy; SQUARE ENIX
+    </p>
+    <a href="https://czaha-official.github.io/policies/terms-of-use/zaha-services" class="link-btn" target="_blank" rel="noopener noreferrer" style="color: #ffffff; border-color: rgba(255,255,255,0.3); background: rgba(255,255,255,0.1);">
+        <i class="fas fa-file-alt"></i> 利用規約
+    </a>
+    <a href="https://czaha-official.github.io/policies/privacy-policies/services-privacy-policy" class="link-btn" target="_blank" rel="noopener noreferrer" style="color: #ffffff; border-color: rgba(255,255,255,0.3); background: rgba(255,255,255,0.1);">
+        <i class="fas fa-file-alt"></i> プライバシーポリシー
+    </a>
+
+    <p style="margin-top: 15px;">&copy; <span id="current-year"></span> warudora / C'zaha Chell tia. All Rights Reserved.</p>
+
+    <div style="margin-top: 15px; font-size: 0.7rem; color: #a0a0a0; display: flex; flex-direction: column; gap: 4px; align-items: center;">
+        <div><span style="color: #3498db; font-weight: bold;">Japanituremod Developers</span></div>
+        <div><span style="font-weight: bold; color: #d0d0d0;">warudora:</span> 5H1H0 Engineer / Admin of MJaS</div>
+        <div><span style="font-weight: bold; color: #d0d0d0;">C'zaha Chell tia:</span> Independent Developer / Admin of MJX|JMC / Trumpet Player / YTE Translator</div>
+        <div style="margin-top: 4px;">Based by <a href="https://warudora.github.io" target="_blank" rel="noopener noreferrer" style="color: #3498db; text-decoration: underline;">warudora's Portfolio</a></div>
+        <div style="margin-top: 6px; font-size: 0.65rem; color: #888888; max-width: 600px; text-align: center;">
+            ※演奏依頼は原則お断りしております（所属団体およびその姉妹団体からのご依頼を除く）。<br>
+            このサイト内の画像コンテンツをAIに学習させる行為はおやめください。 
+        </div>
+    </div>
+</footer>
+
+<button id="back-to-top" title="Go to top">
+    <i class="fas fa-chevron-up"></i>
+</button>
+
+<script>
+    (function () {
+        const yearEl = document.getElementById('current-year');
+        if (yearEl) yearEl.textContent = String(new Date().getFullYear());
+
+        const backToTopBtn = document.getElementById('back-to-top');
+        if (backToTopBtn) {
+            window.addEventListener('scroll', () => {
+                if (window.scrollY > 300) {
+                    backToTopBtn.classList.add('show');
+                } else {
+                    backToTopBtn.classList.remove('show');
+                }
+            });
+            backToTopBtn.addEventListener('click', () => {
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            });
+        }
+
+        const formExpiryDate = new Date('2026-10-31T23:59:59+09:00').getTime();
+        const eventStartDate = new Date('2026-12-20T13:30:00+09:00').getTime();
+        const eventEndDate   = new Date('2026-12-20T16:00:00+09:00').getTime();
+
+        function applyFormEndedState(now) {
+            const formTimer = document.getElementById('form-timer');
+            const formCard  = document.getElementById('form-timer-card');
+            if (formTimer) {
+                formTimer.textContent = '受付は終了しました';
+                formTimer.classList.add('countdown-num');
+                formTimer.style.fontSize = '0.95rem';
+            }
+            if (formCard) formCard.classList.add('expired');
+
+            const noticeBox = document.getElementById('vote-notice-box');
+            const noticeContent = document.getElementById('vote-notice-content');
+            if (noticeBox && noticeContent) {
+                noticeBox.classList.add('expired-notice');
+                noticeContent.replaceChildren();
+                const icon = document.createElement('i');
+                icon.className = 'fas fa-check-circle';
+                icon.style.color = '#7f8c8d';
+                const strong = document.createElement('strong');
+                strong.textContent = 'たくさんのリクエストありがとうございました！';
+                noticeContent.append(
+                    icon, ' ', strong, document.createElement('br'),
+                    '曲目リクエストの受付は10月末をもって終了いたしました。',
+                    document.createElement('br'),
+                    now >= eventEndDate
+                        ? '定期演奏会は終了いたしました。ご来場・ご応援ありがとうございました。'
+                        : '当日の第2部での演奏を、どうぞご期待ください！'
+                );
+            }
+
+            const btn = document.getElementById('vote-form-btn');
+            if (btn) {
+                btn.classList.add('btn-disabled');
+                btn.removeAttribute('href');
+                btn.removeAttribute('target');
+                btn.setAttribute('aria-disabled', 'true');
+                btn.style.backgroundColor = '#95a5a6';
+                btn.style.color = '#ffffff';
+                btn.style.boxShadow = 'none';
+                btn.style.pointerEvents = 'none';
+                btn.replaceChildren();
+                const lockIcon = document.createElement('i');
+                lockIcon.className = 'fas fa-lock';
+                btn.append(lockIcon, ' リクエスト受付終了');
+            }
+        }
+
+        function setDigits(prefix, diffMs) {
+            const total = Math.max(0, Math.floor(diffMs / 1000));
+            const days  = Math.floor(total / 86400);
+            const hours = Math.floor((total % 86400) / 3600);
+            const mins  = Math.floor((total % 3600) / 60);
+            const secs  = total % 60;
+
+            const d = document.getElementById(prefix + '-days');
+            const h = document.getElementById(prefix + '-hours');
+            const m = document.getElementById(prefix + '-mins');
+            const s = document.getElementById(prefix + '-secs');
+            if (d) d.textContent = String(days);
+            if (h) h.textContent = String(hours).padStart(2, '0');
+            if (m) m.textContent = String(mins).padStart(2, '0');
+            if (s) s.textContent = String(secs).padStart(2, '0');
+        }
+
+        function tick() {
+            const now = Date.now();
+
+            if (now >= formExpiryDate) {
+                applyFormEndedState(now);
+            } else {
+                setDigits('f-cd', formExpiryDate - now);
+            }
+
+            const concertCard = document.getElementById('concert-card');
+            const statusBadge = document.getElementById('concert-status-badge');
+            const endedBanner = document.getElementById('concert-ended-banner');
+            const eventCard   = document.getElementById('event-timer-card');
+            const eventTitle  = document.getElementById('event-timer-title');
+            const eventTimer  = document.getElementById('event-timer');
+
+            if (now >= eventEndDate) {
+                if (concertCard) concertCard.classList.add('is-ended');
+                if (endedBanner) endedBanner.style.display = 'block';
+                if (statusBadge) {
+                    statusBadge.innerHTML = '<i class="fas fa-check-circle"></i> 終了（2026年12月20日 16:00頃）';
+                }
+                if (eventCard) eventCard.classList.add('expired');
+                if (eventTitle) {
+                    eventTitle.innerHTML = '<i class="fas fa-flag-checkered"></i> 定期演奏会 ステータス';
+                }
+                if (eventTimer) {
+                    eventTimer.textContent = '終了しました（12月20日 16:00頃）';
+                    eventTimer.classList.add('countdown-num');
+                    eventTimer.style.fontSize = '0.95rem';
+                }
+            } else if (now >= eventStartDate) {
+                if (statusBadge) {
+                    statusBadge.innerHTML = '<i class="fas fa-volume-up"></i> 公演中 / 16:00頃 終了予定';
+                }
+                if (eventTitle) {
+                    eventTitle.innerHTML = '<i class="fas fa-hourglass-end"></i> 終了予定まで';
+                }
+                setDigits('cd', eventEndDate - now);
+            } else {
+                setDigits('cd', eventStartDate - now);
+            }
+        }
+
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', () => {
+                tick();
+                setInterval(tick, 1000);
+            });
+        } else {
+            tick();
+            setInterval(tick, 1000);
+        }
+    })();
+</script>
+
+</body>
+</html>
