@@ -693,30 +693,34 @@
 
 <script>
     (function () {
-        const yearEl = document.getElementById('current-year');
-        if (yearEl) yearEl.textContent = String(new Date().getFullYear());
+        function safeYear() {
+            var el = document.getElementById('current-year');
+            if (el) el.textContent = String(new Date().getFullYear());
+        }
 
-        const backToTopBtn = document.getElementById('back-to-top');
-        if (backToTopBtn) {
-            window.addEventListener('scroll', () => {
-                if (window.scrollY > 300) {
-                    backToTopBtn.classList.add('show');
+        function safeBackToTop() {
+            var btn = document.getElementById('back-to-top');
+            if (!btn) return;
+            window.addEventListener('scroll', function () {
+                if ((window.scrollY || window.pageYOffset || 0) > 300) {
+                    btn.classList.add('show');
                 } else {
-                    backToTopBtn.classList.remove('show');
+                    btn.classList.remove('show');
                 }
             });
-            backToTopBtn.addEventListener('click', () => {
+            btn.addEventListener('click', function () {
                 window.scrollTo({ top: 0, behavior: 'smooth' });
             });
         }
 
-        const formExpiryDate = new Date('2026-10-31T23:59:59+09:00').getTime();
-        const eventStartDate = new Date('2026-12-20T13:30:00+09:00').getTime();
-        const eventEndDate   = new Date('2026-12-20T16:00:00+09:00').getTime();
+        // 内部管理用タイムスタンプ（画面表示には出さない）
+        var formExpiryDate = new Date('2026-10-31T23:59:59+09:00').getTime();
+        var eventStartDate = new Date('2026-12-20T13:30:00+09:00').getTime();
+        var eventEndDate   = new Date('2026-12-20T16:00:00+09:00').getTime();
 
-        function applyFormEndedState(now) {
-            const formTimer = document.getElementById('form-timer');
-            const formCard  = document.getElementById('form-timer-card');
+        function applyFormEnded(now) {
+            var formTimer = document.getElementById('form-timer');
+            var formCard  = document.getElementById('form-timer-card');
             if (formTimer) {
                 formTimer.textContent = '受付は終了しました';
                 formTimer.classList.add('countdown-num');
@@ -724,15 +728,15 @@
             }
             if (formCard) formCard.classList.add('expired');
 
-            const noticeBox = document.getElementById('vote-notice-box');
-            const noticeContent = document.getElementById('vote-notice-content');
+            var noticeBox = document.getElementById('vote-notice-box');
+            var noticeContent = document.getElementById('vote-notice-content');
             if (noticeBox && noticeContent) {
                 noticeBox.classList.add('expired-notice');
                 noticeContent.replaceChildren();
-                const icon = document.createElement('i');
+                var icon = document.createElement('i');
                 icon.className = 'fas fa-check-circle';
                 icon.style.color = '#7f8c8d';
-                const strong = document.createElement('strong');
+                var strong = document.createElement('strong');
                 strong.textContent = 'たくさんのリクエストありがとうございました！';
                 noticeContent.append(
                     icon, ' ', strong, document.createElement('br'),
@@ -740,38 +744,38 @@
                     document.createElement('br'),
                     now >= eventEndDate
                         ? '定期演奏会は終了いたしました。ご来場・ご応援ありがとうございました。'
-                        : '当日の第2部での演奏を、どうぞご期待ください！'
+                        : '当日の第2部での演奏を、どうぞご期待ください。'
                 );
             }
 
-            const btn = document.getElementById('vote-form-btn');
+            var btn = document.getElementById('vote-form-btn');
             if (btn) {
                 btn.classList.add('btn-disabled');
                 btn.removeAttribute('href');
                 btn.removeAttribute('target');
                 btn.setAttribute('aria-disabled', 'true');
-                btn.style.backgroundColor = '#95a5a6';
-                btn.style.color = '#ffffff';
-                btn.style.boxShadow = 'none';
-                btn.style.pointerEvents = 'none';
+                btn.style.setProperty('background-color', '#95a5a6', 'important');
+                btn.style.setProperty('color', '#ffffff', 'important');
+                btn.style.setProperty('box-shadow', 'none', 'important');
+                btn.style.setProperty('pointer-events', 'none', 'important');
                 btn.replaceChildren();
-                const lockIcon = document.createElement('i');
+                var lockIcon = document.createElement('i');
                 lockIcon.className = 'fas fa-lock';
                 btn.append(lockIcon, ' リクエスト受付終了');
             }
         }
 
         function setDigits(prefix, diffMs) {
-            const total = Math.max(0, Math.floor(diffMs / 1000));
-            const days  = Math.floor(total / 86400);
-            const hours = Math.floor((total % 86400) / 3600);
-            const mins  = Math.floor((total % 3600) / 60);
-            const secs  = total % 60;
+            var total = Math.max(0, Math.floor(diffMs / 1000));
+            var days  = Math.floor(total / 86400);
+            var hours = Math.floor((total % 86400) / 3600);
+            var mins  = Math.floor((total % 3600) / 60);
+            var secs  = total % 60;
 
-            const d = document.getElementById(prefix + '-days');
-            const h = document.getElementById(prefix + '-hours');
-            const m = document.getElementById(prefix + '-mins');
-            const s = document.getElementById(prefix + '-secs');
+            var d = document.getElementById(prefix + '-days');
+            var h = document.getElementById(prefix + '-hours');
+            var m = document.getElementById(prefix + '-mins');
+            var s = document.getElementById(prefix + '-secs');
             if (d) d.textContent = String(days);
             if (h) h.textContent = String(hours).padStart(2, '0');
             if (m) m.textContent = String(mins).padStart(2, '0');
@@ -779,20 +783,20 @@
         }
 
         function tick() {
-            const now = Date.now();
+            var now = Date.now();
 
             if (now >= formExpiryDate) {
-                applyFormEndedState(now);
+                applyFormEnded(now);
             } else {
                 setDigits('f-cd', formExpiryDate - now);
             }
 
-            const concertCard = document.getElementById('concert-card');
-            const statusBadge = document.getElementById('concert-status-badge');
-            const endedBanner = document.getElementById('concert-ended-banner');
-            const eventCard   = document.getElementById('event-timer-card');
-            const eventTitle  = document.getElementById('event-timer-title');
-            const eventTimer  = document.getElementById('event-timer');
+            var concertCard = document.getElementById('concert-card');
+            var statusBadge = document.getElementById('concert-status-badge');
+            var endedBanner = document.getElementById('concert-ended-banner');
+            var eventCard   = document.getElementById('event-timer-card');
+            var eventTitle  = document.getElementById('event-timer-title');
+            var eventTimer  = document.getElementById('event-timer');
 
             if (now >= eventEndDate) {
                 if (concertCard) concertCard.classList.add('is-ended');
@@ -802,7 +806,7 @@
                 }
                 if (eventCard) eventCard.classList.add('expired');
                 if (eventTitle) {
-                    eventTitle.innerHTML = '<i class="fas fa-flag-checkered"></i> 定期演奏会 ステータス';
+                    eventTitle.innerHTML = '<i class="fas fa-flag-checkered"></i> 定期演奏会';
                 }
                 if (eventTimer) {
                     eventTimer.textContent = '終了しました';
@@ -811,26 +815,21 @@
                 }
             } else if (now >= eventStartDate) {
                 if (statusBadge) {
-                    statusBadge.innerHTML = '<i class="fas fa-volume-up"></i> 公演中;
+                    statusBadge.innerHTML = '<i class="fas fa-volume-up"></i> 公演中';
                 }
                 if (eventTitle) {
-                    eventTitle.innerHTML = '<i class="fas fa-hourglass-end"></i> 終了予定まで';
+                    eventTitle.innerHTML = '<i class="fas fa-hourglass-end"></i> 開演経過';
                 }
-                setDigits('cd', eventEndDate - now);
+                setDigits('cd', now - eventStartDate);
             } else {
                 setDigits('cd', eventStartDate - now);
             }
         }
 
-        if (document.readyState === 'loading') {
-            document.addEventListener('DOMContentLoaded', () => {
-                tick();
-                setInterval(tick, 1000);
-            });
-        } else {
-            tick();
-            setInterval(tick, 1000);
-        }
+        safeYear();
+        safeBackToTop();
+        tick();
+        setInterval(tick, 1000);
     })();
 </script>
 
