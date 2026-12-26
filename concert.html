@@ -22,6 +22,7 @@
             --white: #ffffff;
             --event-color: #d35400;
             --vote-color: #27ae60;
+            --ended-color: #5d6d7e;
         }
 
         body {
@@ -97,6 +98,10 @@
             border-left: 6px solid var(--event-color);
         }
 
+        .special-event-card.is-ended {
+            border-left-color: var(--ended-color);
+        }
+
         .event-layout {
             display: flex;
             gap: 35px;
@@ -137,6 +142,14 @@
             flex-grow: 1;
         }
 
+        .event-badges {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            align-items: center;
+            margin-bottom: 12px;
+        }
+
         .event-header-tag {
             background: #fbeee6;
             color: var(--event-color);
@@ -144,8 +157,34 @@
             font-weight: bold;
             padding: 4px 14px;
             border-radius: 50px;
-            display: inline-block;
-            margin-bottom: 12px;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .event-status-badge {
+            background: #ebedef;
+            color: #34495e;
+            font-size: 0.8rem;
+            font-weight: bold;
+            padding: 4px 14px;
+            border-radius: 50px;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            border: 1px solid #ccd1d1;
+        }
+
+        .event-ended-banner {
+            background: #f4f6f7;
+            border: 1px solid #d5dbdb;
+            border-left: 4px solid var(--ended-color);
+            border-radius: 12px;
+            padding: 14px 18px;
+            margin-bottom: 18px;
+            color: #2c3e50;
+            font-size: 0.92rem;
+            line-height: 1.6;
         }
 
         .event-title {
@@ -219,12 +258,17 @@
             justify-content: space-between;
             flex-wrap: wrap;
             gap: 8px;
+            transition: all 0.3s ease;
+        }
+
+        .countdown-card.expired {
+            background: #f4f6f7;
+            border-color: #d5dbdb;
         }
 
         .countdown-card.form-theme {
             background: #eafaf1;
             border-color: #a3e4d7;
-            transition: all 0.3s ease;
         }
 
         .countdown-card.form-theme.expired {
@@ -241,12 +285,13 @@
             gap: 6px;
         }
 
-        .countdown-card.form-theme .countdown-title {
-            color: var(--vote-color);
-        }
-
+        .countdown-card.expired .countdown-title,
         .countdown-card.form-theme.expired .countdown-title {
             color: #7f8c8d;
+        }
+
+        .countdown-card.form-theme .countdown-title {
+            color: var(--vote-color);
         }
 
         .countdown-digits {
@@ -262,12 +307,13 @@
             color: var(--event-color);
         }
 
-        .countdown-card.form-theme .countdown-num {
-            color: var(--vote-color);
-        }
-
+        .countdown-card.expired .countdown-num,
         .countdown-card.form-theme.expired .countdown-num {
             color: #7f8c8d;
+        }
+
+        .countdown-card.form-theme .countdown-num {
+            color: var(--vote-color);
         }
 
         .countdown-unit {
@@ -370,6 +416,202 @@
             margin-top: 3rem;
             font-size: 0.85rem;
             line-height: 1.6;
+        }
+
+        footer p { margin: 0.5rem 0; }
+
+        .sqex-copyright {
+            color: #bdc3c7;
+            font-size: 0.8rem;
+        }
+
+        .link-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 6px 14px;
+            margin: 4px;
+            border-radius: 8px;
+            border: 1px solid rgba(255,255,255,0.3);
+            text-decoration: none;
+            font-size: 0.8rem;
+        }
+
+        #back-to-top {
+            position: fixed;
+            bottom: 25px;
+            right: 25px;
+            width: 45px;
+            height: 45px;
+            background-color: var(--accent-color);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            opacity: 0;
+            visibility: hidden;
+            z-index: 1000;
+        }
+
+        #back-to-top.show { opacity: 1; visibility: visible; }
+
+        /* レスポンシブ対応 */
+        @media (max-width: 768px) {
+            header { padding: 3rem 1rem 5rem; }
+            header h1 { font-size: 1.6rem; }
+            .container { width: 94%; margin-top: -15px; }
+            .special-event-card { padding: 1.5rem; }
+            .event-layout { flex-direction: column; align-items: center; gap: 20px; }
+            .poster-wrapper { width: 100%; max-width: 300px; }
+            .btn-vote { width: 100%; }
+            .countdown-card { flex-direction: column; align-items: flex-start; gap: 4px; }
+        }
+    </style>
+</head>
+<body>
+    <script src="https://lds-img.finalfantasyxiv.com/pc/global/js/eorzeadb/loader.js?v3"></script>
+
+<nav class="top-nav">
+    <div class="logo-area">
+        <img src="logo.png" alt="warudora logo">
+    </div>
+</nav>
+
+<header>
+    <h1>第18回定期演奏会 特設サイト</h1>
+    <p>綾瀬市立綾瀬中学校吹奏楽部</p>
+</header>
+
+<div class="container">
+    <div class="special-event-card" id="concert-card">
+        <div class="event-layout">
+            <!-- ポスター画像＋注意書きエリア -->
+            <div class="poster-wrapper">
+                <img src="poster.jpg" alt="綾瀬市立綾瀬中学校吹奏楽部 第18回定期演奏会 ポスター" class="event-poster">
+                
+                <!-- AI生成画像に関する警告・注記 -->
+                <div class="ai-notice">
+                    <i class="fas fa-exclamation-triangle"></i> <strong>【画像に関する諸注意】</strong><br>
+                    本ポスターの背景画像素材には<br>生成AIが使用されています。<br> あらかじめご了承ください。
+                </div>
+            </div>
+            
+            <div class="event-info">
+                <div class="event-badges">
+                    <span class="event-header-tag"><i class="fas fa-music"></i> Concert Info</span>
+                    <span class="event-status-badge" id="concert-status-badge">
+                        <i class="fas fa-clock"></i> 開催予定
+                    </span>
+                </div>
+
+                <h2 class="event-title">綾瀬市立綾瀬中学校吹奏楽部<br>第18回定期演奏会</h2>
+
+                <div class="event-ended-banner" id="concert-ended-banner" style="display: none;">
+                    <strong><i class="fas fa-check-circle"></i> 本公演は終了いたしました</strong><br>
+                    2026年12月20日（日）16:00頃をもちまして、第18回定期演奏会は無事に終演いたしました。ご来場・ご応援ありがとうございました。
+                </div>
+                
+                <!-- カウントダウンタイマーセクション -->
+                <div class="countdown-grid">
+                    <!-- リクエストフォーム締め切り用タイマー -->
+                    <div class="countdown-card form-theme" id="form-timer-card">
+                        <div class="countdown-title">
+                            <i class="fas fa-paper-plane"></i> リクエスト曲の投票締め切りまで
+                        </div>
+                        <div class="countdown-digits" id="form-timer">
+                            <span class="countdown-num" id="f-cd-days">0</span><span class="countdown-unit">日</span>
+                            <span class="countdown-num" id="f-cd-hours">00</span><span class="countdown-unit">時間</span>
+                            <span class="countdown-num" id="f-cd-mins">00</span><span class="countdown-unit">分</span>
+                            <span class="countdown-num" id="f-cd-secs">00</span><span class="countdown-unit">秒</span>
+                        </div>
+                    </div>
+
+                    <!-- 演奏会当日までのタイマー -->
+                    <div class="countdown-card" id="event-timer-card">
+                        <div class="countdown-title" id="event-timer-title">
+                            <i class="fas fa-hourglass-half"></i> 定期演奏会 開演まで
+                        </div>
+                        <div class="countdown-digits" id="event-timer">
+                            <span class="countdown-num" id="cd-days">0</span><span class="countdown-unit">日</span>
+                            <span class="countdown-num" id="cd-hours">00</span><span class="countdown-unit">時間</span>
+                            <span class="countdown-num" id="cd-mins">00</span><span class="countdown-unit">分</span>
+                            <span class="countdown-num" id="cd-secs">00</span><span class="countdown-unit">秒</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="event-details">
+                    <dl>
+                        <dt>日時</dt>
+                        <dd><strong>2026年12月20日（日）</strong><br>13:00 開場 / 13:30 開演（16:00頃 終演）</dd>
+                        <dt>会場</dt>
+                        <dd>綾瀬市オーエンス文化会館 大ホール</dd>
+                        <dt>演奏</dt>
+                        <dd>綾瀬中学校吹奏楽部</dd>
+                        <dt>指揮</dt>
+                        <dd>鎌田拓也（吹奏楽部顧問） ほか</dd>
+                        <dt>問合せ</dt>
+                        <dd>TEL 0467-78-0024（吹奏楽部顧問 鎌田）</dd>
+                    </dl>
+                </div>
+
+                <div class="program-list">
+                    <strong>【主な演奏曲目】</strong>
+                    <ul>
+                        <li>オーバード・ストリーム（J.グラステイル作曲）</li>
+                        <li>ミュージカル「レ・ミゼラブル」シンフォニックセレクション（C.M.シェーンベルク作曲、鎌田拓也編曲）</li>
+                        <li>リクエスト・ステージ ほか</li>
+                    </ul>
+                </div>
+
+                <!-- 曲目リクエスト投票セクション（Google Forms連携） -->
+                <div class="vote-notice" id="vote-notice-box">
+                    <div id="vote-notice-content">
+                        <i class="fas fa-poll"></i> <strong>第2部 リクエスト曲 投票受付中！（10月末まで）</strong><br>
+                        第2部で演奏する楽曲はみなさんからの投票で決まります。ポスターのQRコード、または以下のボタンからご投票ください。
+                    </div>
+                    
+                    <div class="vote-btn-wrapper">
+                        <a href="https://docs.google.com/forms/d/e/1FAIpQLSd8cmyEm91YsPL28T5CRjf45rYcZL4_5ysDaDBbRlxy7QssNg/viewform" target="_blank" rel="noopener noreferrer" class="btn-vote" id="vote-form-btn">
+                            <i class="fas fa-paper-plane"></i> リクエスト曲の投票はこちら（Googleフォーム）
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="btn-nav-back">
+        <a href="index.html" class="btn"><i class="fas fa-arrow-left"></i> トップページに戻る</a>
+    </div>
+</div>
+
+<!-- フッター -->
+<footer>
+    <p class="sqex-copyright">
+        アカウントアイコン、ロードストーンツールチップ、ファンキット等の素材の著作権はスクウェア・エニックスに帰属します。<br>
+        &copy; SQUARE ENIX
+    </p>
+    <a href="https://czaha-official.github.io/policies/terms-of-use/zaha-services" class="link-btn" target="_blank" rel="noopener noreferrer" style="color: #ffffff; border-color: rgba(255,255,255,0.3); background: rgba(255,255,255,0.1);">
+        <i class="fas fa-file-alt"></i> 利用規約
+    </a>
+    <a href="https://czaha-official.github.io/policies/privacy-policies/services-privacy-policy" class="link-btn" target="_blank" rel="noopener noreferrer" style="color: #ffffff; border-color: rgba(255,255,255,0.3); background: rgba(255,255,255,0.1);">
+        <i class="fas fa-file-alt"></i> プライバシーポリシー
+    </a>
+
+    <p style="margin-top: 15px;">&copy; <span id="current-year"></span> warudora / C'zaha Chell tia. All Rights Reserved.</p>
+
+    <div style="margin-top: 15px; font-size: 0.7rem; color: #a0a0a0; display: flex; flex-direction: column; gap: 4px; align-items: center;">
+        <div><span style="color: #3498db; font-weight: bold;">Japanituremod Developers</span></div>
+        <div><span style="font-weight: bold; color: #d0d0d0;">warudora:</span> 5H1H0 Engineer / Admin of MJaS</div>
+        <div><span style="font-weight: bold; color: #d0d0d0;">C'zaha Chell tia:</span> Independent Developer / Admin of MJX|JMC / Trumpet Player / YTE Translator</div>
+        <div style="margin-top:eight: 1.6;
         }
 
         footer p { margin: 0.5rem 0; }
