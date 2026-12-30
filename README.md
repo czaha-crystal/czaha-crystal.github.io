@@ -4,4 +4,4 @@ C'zaha Chell Tiaのウェブサイトです
 それ以外は私C'zaha Chell Tiaとwarudoraに帰属します。
 
 
-based by [warudora Official Site](https://github.com/warudora/warudora.github.io)
+based by [warudora Official Site](https://warudora.github.io/)
